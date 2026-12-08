@@ -85,7 +85,8 @@ pub fn orbit_gamepad(
         rotation = Vec2::new(x, y);
     }
 
-    if rotation.length_squared() > 0.0 {
+    // unlocked cursor means UI owns the stick
+    if cam.cursor_lock_active && rotation.length_squared() > 0.0 {
         let window = window_q.single().unwrap();
         let delta_x = rotation.x / window.width()
             * std::f32::consts::PI
